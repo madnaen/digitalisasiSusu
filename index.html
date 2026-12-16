@@ -564,25 +564,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Request Anggota</h1>
-            <p class="page-desc">Pilih rasa yang direquest tiap anggota. Data pembagian akan terisi otomatis.</p>
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-bottom: 16px;">
-          <div class="card" style="padding: 14px 16px;">
-            <div class="stat-label">Request Coklat</div>
-            <div class="stat-val" id="reqPageCoklat" style="font-size: 20px;">0 orang</div>
-            <div class="stat-sub" id="reqPageStokCoklat">Stok: 0 pcs</div>
-          </div>
-          <div class="card" style="padding: 14px 16px;">
-            <div class="stat-label">Request Putih</div>
-            <div class="stat-val" id="reqPagePutih" style="font-size: 20px;">0 orang</div>
-            <div class="stat-sub" id="reqPageStokPutih">Stok: 0 pcs</div>
-          </div>
-          <div class="card" style="padding: 14px 16px;">
-            <div class="stat-label">Request Stroberi</div>
-            <div class="stat-val" id="reqPageStroberi" style="font-size: 20px;">0 orang</div>
-            <div class="stat-sub" id="reqPageStokStroberi">Stok: 0 pcs</div>
+            <p class="page-desc">Masukkan jumlah request tiap rasa per anggota (bisa campur rasa). Data pembagian terisi otomatis.</p>
           </div>
         </div>
 
@@ -605,7 +587,10 @@
                 <th>No</th>
                 <th>Nama</th>
                 <th>Departemen</th>
-                <th>Request Rasa</th>
+                <th>Req Coklat</th>
+                <th>Req Putih</th>
+                <th>Req Stroberi</th>
+                <th>Total Req</th>
                 <th style="text-align: right;">Aksi</th>
               </tr>
             </thead>
@@ -665,7 +650,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "distribusi_susu_qc_v4";
+    const STORAGE_KEY = "distribusi_susu_qc_v5";
     const PCS_PER_BOX = 20;
     const FLAVORS = ["coklat", "putih", "stroberi"];
     const FLAVOR_LABEL = {
@@ -679,11 +664,11 @@
       periode: new Date().toISOString().slice(0, 7),
       stockBoxes: { coklat: 1, putih: 1, stroberi: 1 },
       members: [
-        { id: "m1", nama: "Andi Pratama", dept: "QC Incoming", requestFlavor: "coklat", qtyByFlavor: { coklat: 10, putih: 0, stroberi: 0 }, packed: false },
-        { id: "m2", nama: "Siti Rahma", dept: "QC Inline", requestFlavor: "stroberi", qtyByFlavor: { coklat: 0, putih: 0, stroberi: 20 }, packed: false },
-        { id: "m3", nama: "Budi Santoso", dept: "QC Lab", requestFlavor: "coklat", qtyByFlavor: { coklat: 10, putih: 0, stroberi: 0 }, packed: false },
-        { id: "m4", nama: "Dewi Lestari", dept: "QC Final", requestFlavor: "none", qtyByFlavor: { coklat: 0, putih: 0, stroberi: 0 }, packed: false },
-        { id: "m5", nama: "Rizky Hidayat", dept: "QC Inline", requestFlavor: "putih", qtyByFlavor: { coklat: 0, putih: 20, stroberi: 0 }, packed: false }
+        { id: "m1", nama: "Andi Pratama", dept: "QC Incoming", reqByFlavor: { coklat: 12, putih: 0, stroberi: 12 }, qtyByFlavor: { coklat: 12, putih: 0, stroberi: 12 }, packed: false },
+        { id: "m2", nama: "Siti Rahma", dept: "QC Inline", reqByFlavor: { coklat: 0, putih: 10, stroberi: 8 }, qtyByFlavor: { coklat: 0, putih: 10, stroberi: 8 }, packed: false },
+        { id: "m3", nama: "Budi Santoso", dept: "QC Lab", reqByFlavor: { coklat: 8, putih: 0, stroberi: 0 }, qtyByFlavor: { coklat: 8, putih: 0, stroberi: 0 }, packed: false },
+        { id: "m4", nama: "Dewi Lestari", dept: "QC Final", reqByFlavor: { coklat: 0, putih: 0, stroberi: 0 }, qtyByFlavor: { coklat: 0, putih: 0, stroberi: 0 }, packed: false },
+        { id: "m5", nama: "Rizky Hidayat", dept: "QC Inline", reqByFlavor: { coklat: 0, putih: 10, stroberi: 0 }, qtyByFlavor: { coklat: 0, putih: 10, stroberi: 0 }, packed: false }
       ]
     };
 
@@ -720,6 +705,11 @@
         putih: state.stockBoxes.putih * PCS_PER_BOX,
         stroberi: state.stockBoxes.stroberi * PCS_PER_BOX
       };
+    }
+
+    function getMemberReqTotal(m) {
+      const r = m.reqByFlavor || {};
+      return (Number(r.coklat) || 0) + (Number(r.putih) || 0) + (Number(r.stroberi) || 0);
     }
 
     function getMemberTotal(m) {
@@ -820,7 +810,7 @@
         id: "m_" + Date.now(),
         nama,
         dept,
-        requestFlavor: "none",
+        reqByFlavor: { coklat: 0, putih: 0, stroberi: 0 },
         qtyByFlavor: { coklat: 0, putih: 0, stroberi: 0 },
         packed: false
       });
@@ -833,7 +823,7 @@
     document.getElementById("btnResetRequest").addEventListener("click", () => {
       if (!confirm("Reset semua request rasa, jumlah susu, dan checklist packing?")) return;
       state.members.forEach((m) => {
-        m.requestFlavor = "none";
+        m.reqByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
         m.qtyByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
         m.packed = false;
       });
@@ -844,50 +834,44 @@
     });
 
     function autoAllocate() {
-      const requesters = state.members.filter((m) => m.requestFlavor !== "none");
+      const stock = getStockPcs();
+      const notes = [];
+
       state.members.forEach((m) => {
         m.qtyByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
       });
 
-      const noticeEl = document.getElementById("algoNotice");
-      if (requesters.length === 0) {
-        noticeEl.className = "alert hidden";
-        return;
-      }
-
-      const remainingStock = getStockPcs();
-      const notes = [];
-
       FLAVORS.forEach((flavor) => {
-        const group = requesters.filter((m) => m.requestFlavor === flavor);
-        if (group.length === 0) return;
+        const totalReq = state.members.reduce((sum, m) => sum + (Number(m.reqByFlavor?.[flavor]) || 0), 0);
+        if (totalReq === 0) return;
+        const avail = stock[flavor];
 
-        const avail = remainingStock[flavor];
-        if (avail === 0) {
-          notes.push(`Stok ${FLAVOR_LABEL[flavor]} kosong (${group.length} orang request).`);
-          return;
+        if (totalReq <= avail) {
+          state.members.forEach((m) => {
+            m.qtyByFlavor[flavor] = Number(m.reqByFlavor?.[flavor]) || 0;
+          });
+        } else {
+          // Skala proporsional jika request melebihi stok
+          let allocated = 0;
+          state.members.forEach((m) => {
+            const req = Number(m.reqByFlavor?.[flavor]) || 0;
+            const share = Math.floor((req / totalReq) * avail);
+            m.qtyByFlavor[flavor] = share;
+            allocated += share;
+          });
+          let rem = avail - allocated;
+          for (const m of state.members) {
+            if (rem <= 0) break;
+            if ((Number(m.reqByFlavor?.[flavor]) || 0) > m.qtyByFlavor[flavor]) {
+              m.qtyByFlavor[flavor]++;
+              rem--;
+            }
+          }
+          notes.push(`Request ${FLAVOR_LABEL[flavor]} (${totalReq} pcs) melebihi stok (${avail} pcs), dibagi proporsional.`);
         }
-
-        const perPerson = Math.floor(avail / group.length);
-        let rem = avail % group.length;
-        group.forEach((m) => {
-          const take = perPerson + (rem > 0 ? 1 : 0);
-          if (rem > 0) rem--;
-          m.qtyByFlavor[flavor] = take;
-          remainingStock[flavor] -= take;
-        });
       });
 
-      const zeroRequesters = requesters.filter((m) => getMemberTotal(m) === 0);
-      zeroRequesters.forEach((m) => {
-        const altFlavor = FLAVORS.find((f) => remainingStock[f] > 0);
-        if (altFlavor) {
-          m.qtyByFlavor[altFlavor] = 1;
-          remainingStock[altFlavor] -= 1;
-          notes.push(`${m.nama} dialihkan ke ${FLAVOR_LABEL[altFlavor]} karena stok ${FLAVOR_LABEL[m.requestFlavor]} habis.`);
-        }
-      });
-
+      const noticeEl = document.getElementById("algoNotice");
       if (notes.length > 0) {
         noticeEl.className = "alert alert-info";
         noticeEl.textContent = "Catatan Pembagian: " + notes.join(" ");
@@ -896,10 +880,11 @@
       }
     }
 
-    function changeRequestFlavor(id, flavor) {
+    function updateReqFlavor(id, flavor, val) {
       const m = state.members.find((x) => x.id === id);
       if (!m) return;
-      m.requestFlavor = flavor;
+      if (!m.reqByFlavor) m.reqByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
+      m.reqByFlavor[flavor] = Math.max(0, parseInt(val || "0", 10));
       m.packed = false;
       autoAllocate();
       saveState();
@@ -963,7 +948,7 @@
       const totalStok = pcs.coklat + pcs.putih + pcs.stroberi;
       const totalBoxes = state.stockBoxes.coklat + state.stockBoxes.putih + state.stockBoxes.stroberi;
       const totalAnggota = state.members.length;
-      const totalReq = state.members.filter((m) => m.requestFlavor !== "none").length;
+      const totalReq = state.members.filter((m) => getMemberReqTotal(m) > 0).length;
       const totalTerbagi = state.members.reduce((sum, m) => sum + getMemberTotal(m), 0);
       const sisa = totalStok - totalTerbagi;
 
@@ -974,7 +959,10 @@
       const reqPerRasa = { coklat: 0, putih: 0, stroberi: 0 };
       const terbagiPerRasa = { coklat: 0, putih: 0, stroberi: 0 };
       state.members.forEach((m) => {
-        if (reqPerRasa[m.requestFlavor] !== undefined) reqPerRasa[m.requestFlavor]++;
+        const r = m.reqByFlavor || {};
+        reqPerRasa.coklat += Number(r.coklat) || 0;
+        reqPerRasa.putih += Number(r.putih) || 0;
+        reqPerRasa.stroberi += Number(r.stroberi) || 0;
         const q = m.qtyByFlavor || {};
         terbagiPerRasa.coklat += Number(q.coklat) || 0;
         terbagiPerRasa.putih += Number(q.putih) || 0;
@@ -987,18 +975,11 @@
       document.getElementById("pcsStroberi").textContent = `= ${pcs.stroberi} pcs`;
 
       document.getElementById("reqCoklat").textContent =
-        `Request: ${reqPerRasa.coklat} orang · Terbagi: ${terbagiPerRasa.coklat} pcs · Sisa: ${pcs.coklat - terbagiPerRasa.coklat} pcs`;
+        `Request: ${reqPerRasa.coklat} pcs · Terbagi: ${terbagiPerRasa.coklat} pcs · Sisa: ${pcs.coklat - terbagiPerRasa.coklat} pcs`;
       document.getElementById("reqPutih").textContent =
-        `Request: ${reqPerRasa.putih} orang · Terbagi: ${terbagiPerRasa.putih} pcs · Sisa: ${pcs.putih - terbagiPerRasa.putih} pcs`;
+        `Request: ${reqPerRasa.putih} pcs · Terbagi: ${terbagiPerRasa.putih} pcs · Sisa: ${pcs.putih - terbagiPerRasa.putih} pcs`;
       document.getElementById("reqStroberi").textContent =
-        `Request: ${reqPerRasa.stroberi} orang · Terbagi: ${terbagiPerRasa.stroberi} pcs · Sisa: ${pcs.stroberi - terbagiPerRasa.stroberi} pcs`;
-
-      document.getElementById("reqPageCoklat").textContent = `${reqPerRasa.coklat} orang`;
-      document.getElementById("reqPageStokCoklat").textContent = `Stok: ${pcs.coklat} pcs · Sisa: ${pcs.coklat - terbagiPerRasa.coklat} pcs`;
-      document.getElementById("reqPagePutih").textContent = `${reqPerRasa.putih} orang`;
-      document.getElementById("reqPageStokPutih").textContent = `Stok: ${pcs.putih} pcs · Sisa: ${pcs.putih - terbagiPerRasa.putih} pcs`;
-      document.getElementById("reqPageStroberi").textContent = `${reqPerRasa.stroberi} orang`;
-      document.getElementById("reqPageStokStroberi").textContent = `Stok: ${pcs.stroberi} pcs · Sisa: ${pcs.stroberi - terbagiPerRasa.stroberi} pcs`;
+        `Request: ${reqPerRasa.stroberi} pcs · Terbagi: ${terbagiPerRasa.stroberi} pcs · Sisa: ${pcs.stroberi - terbagiPerRasa.stroberi} pcs`;
 
       document.getElementById("statStok").textContent = `${totalStok} pcs`;
       document.getElementById("statBoxes").textContent = `${totalBoxes} kotak`;
@@ -1030,28 +1011,27 @@
       );
       const tbody = document.getElementById("requestTableBody");
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--muted); padding: 28px;">Tidak ada data anggota.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--muted); padding: 28px;">Tidak ada data anggota.</td></tr>`;
         return;
       }
       tbody.innerHTML = filtered
-        .map((m, idx) => `
+        .map((m, idx) => {
+          const r = m.reqByFlavor || { coklat: 0, putih: 0, stroberi: 0 };
+          return `
           <tr>
             <td>${idx + 1}</td>
             <td><strong>${escapeHtml(m.nama)}</strong></td>
             <td>${escapeHtml(m.dept)}</td>
-            <td>
-              <select onchange="changeRequestFlavor('${m.id}', this.value)">
-                <option value="none" ${m.requestFlavor === "none" ? "selected" : ""}>Tidak Request</option>
-                <option value="coklat" ${m.requestFlavor === "coklat" ? "selected" : ""}>Coklat</option>
-                <option value="putih" ${m.requestFlavor === "putih" ? "selected" : ""}>Putih</option>
-                <option value="stroberi" ${m.requestFlavor === "stroberi" ? "selected" : ""}>Stroberi</option>
-              </select>
-            </td>
+            <td><input type="number" min="0" style="width:72px; text-align:center;" value="${r.coklat || 0}" onchange="updateReqFlavor('${m.id}', 'coklat', this.value)" /></td>
+            <td><input type="number" min="0" style="width:72px; text-align:center;" value="${r.putih || 0}" onchange="updateReqFlavor('${m.id}', 'putih', this.value)" /></td>
+            <td><input type="number" min="0" style="width:72px; text-align:center;" value="${r.stroberi || 0}" onchange="updateReqFlavor('${m.id}', 'stroberi', this.value)" /></td>
+            <td><strong>${getMemberReqTotal(m)} pcs</strong></td>
             <td style="text-align: right;">
               <button class="btn btn-ghost-danger" onclick="deleteMember('${m.id}')">Hapus</button>
             </td>
           </tr>
-        `)
+        `;
+        })
         .join("");
     }
 
@@ -1073,7 +1053,7 @@
               <td>${idx + 1}</td>
               <td><strong>${escapeHtml(m.nama)}</strong></td>
               <td>${escapeHtml(m.dept)}</td>
-              <td>${flavorBadge(m.requestFlavor)}</td>
+              <td>${getMemberReqTotal(m) > 0 ? "Request" : "Tidak"}</td>
               <td>${q.coklat || 0}</td>
               <td>${q.putih || 0}</td>
               <td>${q.stroberi || 0}</td>
