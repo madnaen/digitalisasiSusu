@@ -519,16 +519,19 @@
             <label for="stokCoklat">Susu Coklat (Kotak)</label>
             <input type="number" id="stokCoklat" min="0" value="1" />
             <div class="flavor-pcs" id="pcsCoklat">= 20 pcs</div>
+            <div class="flavor-pcs" id="reqCoklat">Request: 0 orang &middot; Terbagi: 0 pcs &middot; Sisa: 20 pcs</div>
           </div>
           <div class="card flavor-card">
             <label for="stokPutih">Susu Putih (Kotak)</label>
             <input type="number" id="stokPutih" min="0" value="1" />
             <div class="flavor-pcs" id="pcsPutih">= 20 pcs</div>
+            <div class="flavor-pcs" id="reqPutih">Request: 0 orang &middot; Terbagi: 0 pcs &middot; Sisa: 20 pcs</div>
           </div>
           <div class="card flavor-card">
             <label for="stokStroberi">Susu Stroberi (Kotak)</label>
             <input type="number" id="stokStroberi" min="0" value="1" />
             <div class="flavor-pcs" id="pcsStroberi">= 20 pcs</div>
+            <div class="flavor-pcs" id="reqStroberi">Request: 0 orang &middot; Terbagi: 0 pcs &middot; Sisa: 20 pcs</div>
           </div>
         </div>
 
@@ -950,10 +953,27 @@
       const packedCount = penerima.filter((m) => m.packed).length;
       const packedPct = penerima.length ? Math.round((packedCount / penerima.length) * 100) : 0;
 
+      const reqPerRasa = { coklat: 0, putih: 0, stroberi: 0 };
+      const terbagiPerRasa = { coklat: 0, putih: 0, stroberi: 0 };
+      state.members.forEach((m) => {
+        if (reqPerRasa[m.requestFlavor] !== undefined) reqPerRasa[m.requestFlavor]++;
+        const q = m.qtyByFlavor || {};
+        terbagiPerRasa.coklat += Number(q.coklat) || 0;
+        terbagiPerRasa.putih += Number(q.putih) || 0;
+        terbagiPerRasa.stroberi += Number(q.stroberi) || 0;
+      });
+
       document.getElementById("sidebarPeriode").textContent = `Periode: ${state.periode || "-"}`;
       document.getElementById("pcsCoklat").textContent = `= ${pcs.coklat} pcs`;
       document.getElementById("pcsPutih").textContent = `= ${pcs.putih} pcs`;
       document.getElementById("pcsStroberi").textContent = `= ${pcs.stroberi} pcs`;
+
+      document.getElementById("reqCoklat").textContent =
+        `Request: ${reqPerRasa.coklat} orang · Terbagi: ${terbagiPerRasa.coklat} pcs · Sisa: ${pcs.coklat - terbagiPerRasa.coklat} pcs`;
+      document.getElementById("reqPutih").textContent =
+        `Request: ${reqPerRasa.putih} orang · Terbagi: ${terbagiPerRasa.putih} pcs · Sisa: ${pcs.putih - terbagiPerRasa.putih} pcs`;
+      document.getElementById("reqStroberi").textContent =
+        `Request: ${reqPerRasa.stroberi} orang · Terbagi: ${terbagiPerRasa.stroberi} pcs · Sisa: ${pcs.stroberi - terbagiPerRasa.stroberi} pcs`;
 
       document.getElementById("statStok").textContent = `${totalStok} pcs`;
       document.getElementById("statBoxes").textContent = `${totalBoxes} kotak`;
