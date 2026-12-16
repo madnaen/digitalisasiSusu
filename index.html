@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distribusi Susu QC — Alat Packing Bulanan</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --coklat: #78350f;
+      --coklat-soft: #fef3c7;
+      --putih: #334155;
+      --putih-soft: #f1f5f9;
+      --stroberi: #be185d;
+      --stroberi-soft: #fce7f3;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .brand p { font-size: 13px; color: var(--text-muted); }
+
+    .tabs {
+      display: flex; gap: 6px; background: var(--surface-alt);
+      padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none; background: transparent; padding: 8px 16px;
+      border-radius: 8px; font-size: 14px; font-weight: 600;
+      color: var(--text-muted); cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface); color: var(--primary); box-shadow: var(--shadow);
+    }
+
+    main { max-width: 1180px; margin: 24px auto 0; padding: 0 20px; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 6px;
+    }
+    .stat-value { font-size: 24px; font-weight: 700; }
+    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 16px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .card-desc { font-size: 13px; color: var(--text-muted); }
+
+    .controls-row {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 140px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+    input[type="text"], input[type="number"], input[type="month"], select {
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; color: var(--text); background: var(--surface); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 9px 15px; border-radius: 8px; font-size: 13px;
+      font-weight: 600; border: 1px solid transparent; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-danger-ghost { background: transparent; color: var(--danger); padding: 6px 10px; }
+    .btn-danger-ghost:hover { background: var(--danger-soft); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      background: var(--surface-alt); text-align: left; padding: 11px 14px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.03em; color: var(--text-muted); border-bottom: 1px solid var(--border);
+    }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 10px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .badge-coklat { background: var(--coklat-soft); color: var(--coklat); }
+    .badge-putih { background: var(--putih-soft); color: var(--putih); }
+    .badge-stroberi { background: var(--stroberi-soft); color: var(--stroberi); }
+    .badge-no { background: var(--surface-alt); color: var(--text-muted); }
+
+    .qty-input { width: 72px; text-align: center; padding: 6px 8px !important; }
+
+    /* Sequential Production Stepper */
+    .stepper-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stepper-stage {
+      display: grid;
+      grid-template-columns: 56px 1fr 56px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .nav-arrow {
+      height: 120px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .focus-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .focus-card.packed {
+      border-color: #86efac;
+      background: var(--success-soft);
+    }
+
+    .focus-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .focus-order {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .focus-name { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .focus-dept { font-size: 14px; color: var(--text-muted); }
+
+    .flavor-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .flavor-box {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      text-align: center;
+    }
+    .flavor-box .fb-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .flavor-box .fb-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .flavor-box.has-qty {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .flavor-box.has-qty .fb-val {
+      color: var(--primary);
+    }
+    .focus-qty {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .focus-qty span { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+
+    .focus-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    kbd {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    .queue-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .queue-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .queue-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .queue-pill.done {
+      border-color: #86efac;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .alert {
+      padding: 12px 16px; border-radius: 10px; font-size: 13px;
+      margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .alert-warn { background: var(--warning-soft); color: #92400e; border: 1px solid #fde68a; }
+    .alert-info { background: var(--primary-soft); color: #1e40af; border: 1px solid #bfdbfe; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .stepper-stage { grid-template-columns: 1fr; }
+      .nav-arrow { height: 48px; }
+    }
+
+    @media print {
+      header, .no-print, .nav-arrow, .queue-strip { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">QC</div>
+        <div>
+          <h1>Distribusi Susu QC</h1>
+          <p>Alat Packing &amp; Pembagian Bulanan (Coklat, Putih, Stroberi)</p>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="data">1. Data &amp; Request</button>
+        <button class="tab-btn" data-tab="produksi">2. Tampilan Produksi</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Stok Susu</div>
+        <div class="stat-value" id="statStok">0 pcs</div>
+        <div class="stat-sub" id="statStokDetail">Coklat: 0 | Putih: 0 | Stroberi: 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Anggota Request</div>
+        <div class="stat-value" id="statRequest">0</div>
+        <div class="stat-sub" id="statTotalAnggota">dari 0 anggota QC</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Terbagi</div>
+        <div class="stat-value" id="statTerbagi">0 pcs</div>
+        <div class="stat-sub" id="statSisa">Sisa stok: 0 pcs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Progress Packing</div>
+        <div class="stat-value" id="statPacked">0%</div>
+        <div class="stat-sub" id="statPackedCount">0 / 0 selesai dipacking</div>
+      </div>
+    </div>
+
+    <div id="algoNotice" class="alert alert-info hidden"></div>
+    <div id="stockAlert" class="alert alert-warn hidden"></div>
+
+    <!-- TAB 1: DATA & REQUEST -->
+    <section id="tab-data">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Input Stok Susu per Kotak (1 Kotak = 20 pcs)</div>
+            <div class="card-desc">Masukkan jumlah kotak tiap rasa bulan ini, lalu jalankan <strong>Bagi Cerdas Otomatis</strong>.</div>
+          </div>
+        </div>
+        <div class="controls-row">
+          <div class="field">
+            <label for="periodeBulan">Periode Bulan</label>
+            <input type="month" id="periodeBulan" />
+          </div>
+          <div class="field">
+            <label for="stokCoklat">Coklat (kotak)</label>
+            <input type="number" id="stokCoklat" min="0" value="1" />
+          </div>
+          <div class="field">
+            <label for="stokPutih">Putih (kotak)</label>
+            <input type="number" id="stokPutih" min="0" value="1" />
+          </div>
+          <div class="field">
+            <label for="stokStroberi">Stroberi (kotak)</label>
+            <input type="number" id="stokStroberi" min="0" value="1" />
+          </div>
+          <button class="btn btn-primary" id="btnBagiCerdas">Bagi Cerdas Otomatis</button>
+          <button class="btn btn-secondary" id="btnResetRequest">Reset Bulan Ini</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Tambah Anggota QC</div>
+            <div class="card-desc">Tambahkan anggota baru ke daftar penerima susu.</div>
+          </div>
+        </div>
+        <form id="formTambah" class="controls-row">
+          <div class="field" style="flex: 1; min-width: 200px;">
+            <label for="inputNama">Nama Anggota</label>
+            <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso" required />
+          </div>
+          <div class="field" style="flex: 1; min-width: 180px;">
+            <label for="inputDept">Departemen / Bagian</label>
+            <input type="text" id="inputDept" placeholder="Contoh: QC Incoming" value="QC" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Tambah Anggota</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">1. Tabel Request Anggota</div>
+            <div class="card-desc">Pilih rasa yang direquest tiap anggota. Tabel Data Pembagian di bawah akan otomatis terisi.</div>
+          </div>
+          <div class="controls-row">
+            <input type="text" id="searchInput" placeholder="Cari nama / departemen..." />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Departemen</th>
+                <th>Request Rasa</th>
+                <th style="text-align: right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="requestTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">2. Tabel Data Pembagian (Otomatis)</div>
+            <div class="card-desc">Hasil pembagian susu per anggota berdasarkan stok dan request di atas.</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Departemen</th>
+                <th>Request</th>
+                <th>Coklat (pcs)</th>
+                <th>Putih (pcs)</th>
+                <th>Stroberi (pcs)</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="dataTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TAMPILAN PRODUKSI (BERURUTAN / STEPPER) -->
+    <section id="tab-produksi" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Tampilan Produksi Berurutan</div>
+            <div class="card-desc">Fokus satu per satu saat packing. Gunakan tombol kiri/kanan atau keyboard.</div>
+          </div>
+          <div class="controls-row no-print">
+            <input type="text" id="searchProduksi" placeholder="Cari nama (Cmd+F / /)..." />
+            <button class="btn btn-secondary" onclick="window.print()">Cetak</button>
+          </div>
+        </div>
+
+        <div id="productionContainer" class="stepper-shell"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "distribusi_susu_qc_v4";
+    const PCS_PER_BOX = 20;
+    const FLAVORS = ["coklat", "putih", "stroberi"];
+    const FLAVOR_LABEL = {
+      none: "Tidak Request",
+      coklat: "Coklat",
+      putih: "Putih",
+      stroberi: "Stroberi"
+    };
+
+    const defaultState = {
+      periode: new Date().toISOString().slice(0, 7),
+      stockBoxes: { coklat: 1, putih: 1, stroberi: 1 },
+      members: [
+        { id: "m1", nama: "Andi Pratama", dept: "QC Incoming", requestFlavor: "coklat", qtyByFlavor: { coklat: 10, putih: 0, stroberi: 0 }, packed: false },
+        { id: "m2", nama: "Siti Rahma", dept: "QC Inline", requestFlavor: "stroberi", qtyByFlavor: { coklat: 0, putih: 0, stroberi: 20 }, packed: false },
+        { id: "m3", nama: "Budi Santoso", dept: "QC Lab", requestFlavor: "coklat", qtyByFlavor: { coklat: 10, putih: 0, stroberi: 0 }, packed: false },
+        { id: "m4", nama: "Dewi Lestari", dept: "QC Final", requestFlavor: "none", qtyByFlavor: { coklat: 0, putih: 0, stroberi: 0 }, packed: false },
+        { id: "m5", nama: "Rizky Hidayat", dept: "QC Inline", requestFlavor: "putih", qtyByFlavor: { coklat: 0, putih: 20, stroberi: 0 }, packed: false }
+      ]
+    };
+
+    function getMemberTotal(m) {
+      const q = m.qtyByFlavor || {};
+      return (Number(q.coklat) || 0) + (Number(q.putih) || 0) + (Number(q.stroberi) || 0);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          periode: parsed.periode || defaultState.periode,
+          stockBoxes: {
+            coklat: Number(parsed.stockBoxes?.coklat) || 0,
+            putih: Number(parsed.stockBoxes?.putih) || 0,
+            stroberi: Number(parsed.stockBoxes?.stroberi) || 0
+          },
+          members: Array.isArray(parsed.members) ? parsed.members : []
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let activeTab = "data";
+    let currentIndex = 0;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getStockPcs() {
+      return {
+        coklat: state.stockBoxes.coklat * PCS_PER_BOX,
+        putih: state.stockBoxes.putih * PCS_PER_BOX,
+        stroberi: state.stockBoxes.stroberi * PCS_PER_BOX
+      };
+    }
+
+    const periodeEl = document.getElementById("periodeBulan");
+    const stokCoklatEl = document.getElementById("stokCoklat");
+    const stokPutihEl = document.getElementById("stokPutih");
+    const stokStroberiEl = document.getElementById("stokStroberi");
+    const searchEl = document.getElementById("searchInput");
+    const searchProduksiEl = document.getElementById("searchProduksi");
+    const requestTableBody = document.getElementById("requestTableBody");
+    const dataTableBody = document.getElementById("dataTableBody");
+    const productionContainer = document.getElementById("productionContainer");
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        document.getElementById("tab-data").classList.toggle("hidden", activeTab !== "data");
+        document.getElementById("tab-produksi").classList.toggle("hidden", activeTab !== "produksi");
+        render();
+      });
+    });
+
+    periodeEl.value = state.periode;
+    stokCoklatEl.value = state.stockBoxes.coklat;
+    stokPutihEl.value = state.stockBoxes.putih;
+    stokStroberiEl.value = state.stockBoxes.stroberi;
+
+    periodeEl.addEventListener("change", (e) => {
+      state.periode = e.target.value;
+      saveState();
+      renderSummary();
+    });
+
+    [["coklat", stokCoklatEl], ["putih", stokPutihEl], ["stroberi", stokStroberiEl]].forEach(([flavor, el]) => {
+      el.addEventListener("input", (e) => {
+        state.stockBoxes[flavor] = Math.max(0, parseInt(e.target.value || "0", 10));
+        autoAllocate();
+        saveState();
+        render();
+      });
+    });
+
+    searchEl.addEventListener("input", renderTable);
+
+    // Cari cepat di tampilan produksi: lompat ke anggota yang cocok
+    searchProduksiEl.addEventListener("input", () => {
+      const q = searchProduksiEl.value.trim().toLowerCase();
+      if (!q) return;
+      const queue = getProductionQueue();
+      const idx = queue.findIndex((m) => m.nama.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q));
+      if (idx !== -1) {
+        currentIndex = idx;
+        renderProduction();
+      }
+    });
+
+    // Keyboard shortcuts di tampilan produksi
+    document.addEventListener("keydown", (e) => {
+      if (activeTab !== "produksi") return;
+      const tag = document.activeElement?.tagName;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        searchProduksiEl.focus();
+        searchProduksiEl.select();
+        return;
+      }
+      if (e.key === "/" && tag !== "INPUT" && tag !== "SELECT") {
+        e.preventDefault();
+        searchProduksiEl.focus();
+        return;
+      }
+      if (tag === "INPUT" || tag === "SELECT") return;
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevMember();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextMember();
+      } else if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        toggleCurrentPackedAndNext();
+      }
+    });
+
+    document.getElementById("formTambah").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("inputNama").value.trim();
+      const dept = document.getElementById("inputDept").value.trim() || "QC";
+      if (!nama) return;
+
+      state.members.push({
+        id: "m_" + Date.now(),
+        nama,
+        dept,
+        requestFlavor: "none",
+        qtyByFlavor: { coklat: 0, putih: 0, stroberi: 0 },
+        packed: false
+      });
+
+      document.getElementById("inputNama").value = "";
+      saveState();
+      render();
+    });
+
+    function autoAllocate() {
+      const requesters = state.members.filter((m) => m.requestFlavor !== "none");
+      state.members.forEach((m) => {
+        m.qtyByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
+      });
+
+      const noticeEl = document.getElementById("algoNotice");
+      if (requesters.length === 0) {
+        noticeEl.className = "alert hidden";
+        return;
+      }
+
+      const remainingStock = getStockPcs();
+      const notes = [];
+
+      FLAVORS.forEach((flavor) => {
+        const group = requesters.filter((m) => m.requestFlavor === flavor);
+        if (group.length === 0) return;
+
+        const avail = remainingStock[flavor];
+        if (avail === 0) {
+          notes.push(`Stok ${FLAVOR_LABEL[flavor]} kosong (${group.length} orang request).`);
+          return;
+        }
+
+        const perPerson = Math.floor(avail / group.length);
+        let rem = avail % group.length;
+        group.forEach((m) => {
+          const take = perPerson + (rem > 0 ? 1 : 0);
+          if (rem > 0) rem--;
+          m.qtyByFlavor[flavor] = take;
+          remainingStock[flavor] -= take;
+        });
+      });
+
+      const zeroRequesters = requesters.filter((m) => getMemberTotal(m) === 0);
+      zeroRequesters.forEach((m) => {
+        const altFlavor = FLAVORS.find((f) => remainingStock[f] > 0);
+        if (altFlavor) {
+          m.qtyByFlavor[altFlavor] = 1;
+          remainingStock[altFlavor] -= 1;
+          notes.push(`${m.nama} dialihkan ke ${FLAVOR_LABEL[altFlavor]} karena stok ${FLAVOR_LABEL[m.requestFlavor]} habis.`);
+        }
+      });
+
+      if (notes.length > 0) {
+        noticeEl.className = "alert alert-info";
+        noticeEl.textContent = "Catatan Pembagian: " + notes.join(" ");
+      } else {
+        noticeEl.className = "alert hidden";
+      }
+    }
+
+    document.getElementById("btnBagiCerdas").addEventListener("click", () => {
+      if (state.members.filter((m) => m.requestFlavor !== "none").length === 0) {
+        alert("Belum ada anggota yang memilih request rasa.");
+        return;
+      }
+      autoAllocate();
+      currentIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnResetRequest").addEventListener("click", () => {
+      if (!confirm("Reset semua request rasa, jumlah susu, dan checklist packing?")) return;
+      state.members.forEach((m) => {
+        m.requestFlavor = "none";
+        m.qtyByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
+        m.packed = false;
+      });
+      document.getElementById("algoNotice").className = "alert hidden";
+      currentIndex = 0;
+      saveState();
+      render();
+    });
+
+    function changeRequestFlavor(id, flavor) {
+      const m = state.members.find((x) => x.id === id);
+      if (!m) return;
+      m.requestFlavor = flavor;
+      m.packed = false;
+      autoAllocate();
+      saveState();
+      render();
+    }
+
+    function updateFlavorQty(id, flavor, val) {
+      const m = state.members.find((x) => x.id === id);
+      if (!m) return;
+      if (!m.qtyByFlavor) m.qtyByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
+      m.qtyByFlavor[flavor] = Math.max(0, parseInt(val || "0", 10));
+      if (getMemberTotal(m) === 0) m.packed = false;
+      saveState();
+      renderSummary();
+      renderTable();
+      renderProduction();
+    }
+
+    function deleteMember(id) {
+      if (!confirm("Hapus anggota ini dari daftar?")) return;
+      state.members = state.members.filter((x) => x.id !== id);
+      saveState();
+      render();
+    }
+
+    function getProductionQueue() {
+      return state.members.filter((m) => getMemberTotal(m) > 0);
+    }
+
+    function prevMember() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderProduction();
+      }
+    }
+
+    function nextMember() {
+      const queue = getProductionQueue();
+      if (currentIndex < queue.length - 1) {
+        currentIndex++;
+        renderProduction();
+      }
+    }
+
+    function jumpToMember(idx) {
+      currentIndex = idx;
+      renderProduction();
+    }
+
+    function toggleCurrentPackedAndNext() {
+      const queue = getProductionQueue();
+      const m = queue[currentIndex];
+      if (!m) return;
+      m.packed = !m.packed;
+      if (m.packed && currentIndex < queue.length - 1) {
+        currentIndex++;
+      }
+      saveState();
+      renderSummary();
+      renderProduction();
+    }
+
+    function flavorBadge(flavor) {
+      if (flavor === "coklat") return `<span class="badge badge-coklat">Coklat</span>`;
+      if (flavor === "putih") return `<span class="badge badge-putih">Putih</span>`;
+      if (flavor === "stroberi") return `<span class="badge badge-stroberi">Stroberi</span>`;
+      return `<span class="badge badge-no">Tidak Request</span>`;
+    }
+
+    function renderSummary() {
+      const pcs = getStockPcs();
+      const totalStok = pcs.coklat + pcs.putih + pcs.stroberi;
+      const totalBoxes = state.stockBoxes.coklat + state.stockBoxes.putih + state.stockBoxes.stroberi;
+      const totalAnggota = state.members.length;
+      const totalReq = state.members.filter((m) => m.requestFlavor !== "none").length;
+      const totalTerbagi = state.members.reduce((sum, m) => sum + getMemberTotal(m), 0);
+      const sisa = totalStok - totalTerbagi;
+
+      const terbagiPerRasa = { coklat: 0, putih: 0, stroberi: 0 };
+      state.members.forEach((m) => {
+        const q = m.qtyByFlavor || {};
+        terbagiPerRasa.coklat += Number(q.coklat) || 0;
+        terbagiPerRasa.putih += Number(q.putih) || 0;
+        terbagiPerRasa.stroberi += Number(q.stroberi) || 0;
+      });
+
+      const penerima = getProductionQueue();
+      const packedCount = penerima.filter((m) => m.packed).length;
+      const packedPct = penerima.length ? Math.round((packedCount / penerima.length) * 100) : 0;
+
+      document.getElementById("statStok").textContent = `${totalStok} pcs (${totalBoxes} kotak)`;
+      document.getElementById("statStokDetail").textContent =
+        `Coklat: ${pcs.coklat} | Putih: ${pcs.putih} | Stroberi: ${pcs.stroberi} pcs`;
+      document.getElementById("statRequest").textContent = totalReq;
+      document.getElementById("statTotalAnggota").textContent = `dari ${totalAnggota} anggota QC`;
+      document.getElementById("statTerbagi").textContent = `${totalTerbagi} pcs`;
+      document.getElementById("statSisa").textContent =
+        `Sisa — Coklat: ${pcs.coklat - terbagiPerRasa.coklat} | Putih: ${pcs.putih - terbagiPerRasa.putih} | Stroberi: ${pcs.stroberi - terbagiPerRasa.stroberi}`;
+      document.getElementById("statPacked").textContent = `${packedPct}%`;
+      document.getElementById("statPackedCount").textContent = `${packedCount} / ${penerima.length} selesai dipacking`;
+
+      const alertEl = document.getElementById("stockAlert");
+      if (sisa < 0) {
+        alertEl.className = "alert alert-warn";
+        alertEl.textContent = `Perhatian: Total pembagian (${totalTerbagi} pcs) melebihi total stok (${totalStok} pcs) sebanyak ${Math.abs(sisa)} pcs.`;
+      } else {
+        alertEl.className = "alert hidden";
+      }
+    }
+
+    function renderTable() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = state.members.filter(
+        (m) => m.nama.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        requestTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 24px;">Tidak ada data anggota.</td></tr>`;
+        dataTableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 24px;">Tidak ada data anggota.</td></tr>`;
+        return;
+      }
+
+      requestTableBody.innerHTML = filtered
+        .map((m, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(m.nama)}</strong></td>
+            <td>${escapeHtml(m.dept)}</td>
+            <td>
+              <select onchange="changeRequestFlavor('${m.id}', this.value)">
+                <option value="none" ${m.requestFlavor === "none" ? "selected" : ""}>Tidak Request</option>
+                <option value="coklat" ${m.requestFlavor === "coklat" ? "selected" : ""}>Coklat</option>
+                <option value="putih" ${m.requestFlavor === "putih" ? "selected" : ""}>Putih</option>
+                <option value="stroberi" ${m.requestFlavor === "stroberi" ? "selected" : ""}>Stroberi</option>
+              </select>
+            </td>
+            <td style="text-align: right;">
+              <button class="btn btn-danger-ghost" onclick="deleteMember('${m.id}')">Hapus</button>
+            </td>
+          </tr>
+        `)
+        .join("");
+
+      dataTableBody.innerHTML = filtered
+        .map((m, idx) => {
+          const q = m.qtyByFlavor || { coklat: 0, putih: 0, stroberi: 0 };
+          const total = getMemberTotal(m);
+          return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(m.nama)}</strong></td>
+            <td>${escapeHtml(m.dept)}</td>
+            <td>${flavorBadge(m.requestFlavor)}</td>
+            <td>${q.coklat || 0}</td>
+            <td>${q.putih || 0}</td>
+            <td>${q.stroberi || 0}</td>
+            <td><strong>${total} pcs</strong></td>
+          </tr>
+        `;
+        })
+        .join("");
+    }
+
+    function renderProduction() {
+      const queue = getProductionQueue();
+      if (queue.length === 0) {
+        productionContainer.innerHTML = `<p style="color: var(--text-muted);">Belum ada pembagian susu. Atur di tab <strong>Data &amp; Request</strong> terlebih dahulu.</p>`;
+        return;
+      }
+
+      if (currentIndex >= queue.length) currentIndex = queue.length - 1;
+      if (currentIndex < 0) currentIndex = 0;
+
+      const m = queue[currentIndex];
+      const q = m.qtyByFlavor || { coklat: 0, putih: 0, stroberi: 0 };
+      const total = getMemberTotal(m);
+
+      const pillsHtml = queue
+        .map((item, idx) => {
+          const cls = [
+            "queue-pill",
+            idx === currentIndex ? "active" : "",
+            item.packed ? "done" : ""
+          ].filter(Boolean).join(" ");
+          return `<button class="${cls}" onclick="jumpToMember(${idx})">${idx + 1}. ${escapeHtml(item.nama)}</button>`;
+        })
+        .join("");
+
+      productionContainer.innerHTML = `
+        <div class="stepper-stage">
+          <button class="nav-arrow" onclick="prevMember()" ${currentIndex === 0 ? "disabled" : ""} title="Sebelumnya (Panah Kiri)">&larr;</button>
+          <div class="focus-card ${m.packed ? "packed" : ""}">
+            <div class="focus-top">
+              <div>
+                <div class="focus-order">Urutan ${currentIndex + 1} dari ${queue.length}</div>
+                <div class="focus-name">${escapeHtml(m.nama)}</div>
+                <div class="focus-dept">${escapeHtml(m.dept)}</div>
+              </div>
+              <div>${flavorBadge(m.requestFlavor)}</div>
+            </div>
+
+            <div class="flavor-breakdown">
+              <div class="flavor-box ${(q.coklat || 0) > 0 ? "has-qty" : ""}">
+                <div class="fb-label">Coklat</div>
+                <div class="fb-val">${q.coklat || 0} pcs</div>
+              </div>
+              <div class="flavor-box ${(q.putih || 0) > 0 ? "has-qty" : ""}">
+                <div class="fb-label">Putih</div>
+                <div class="fb-val">${q.putih || 0} pcs</div>
+              </div>
+              <div class="flavor-box ${(q.stroberi || 0) > 0 ? "has-qty" : ""}">
+                <div class="fb-label">Stroberi</div>
+                <div class="fb-val">${q.stroberi || 0} pcs</div>
+              </div>
+            </div>
+            <div style="font-size: 13px; color: var(--text-muted);">
+              Total: <strong>${total} pcs</strong> &middot; Status: <strong>${m.packed ? "Selesai Dipacking" : "Belum Dipacking"}</strong>
+            </div>
+
+            <div class="focus-actions">
+              <button class="btn ${m.packed ? "btn-secondary" : "btn-success"}" onclick="toggleCurrentPackedAndNext()">
+                ${m.packed ? "Batal Tandai Selesai" : "Tandai Selesai & Lanjut"}
+              </button>
+              <div class="kbd-hint">
+                <kbd>&larr;</kbd> <kbd>&rarr;</kbd> geser &middot; <kbd>Space</kbd> selesai &middot; <kbd>Cmd+F</kbd> cari nama
+              </div>
+            </div>
+          </div>
+          <button class="nav-arrow" onclick="nextMember()" ${currentIndex === queue.length - 1 ? "disabled" : ""} title="Berikutnya (Panah Kanan)">&rarr;</button>
+        </div>
+
+        <div class="queue-strip">${pillsHtml}</div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      renderSummary();
+      renderTable();
+      renderProduction();
+    }
+
+    render();
+  </script>
+</body>
+</html>
