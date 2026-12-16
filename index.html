@@ -568,6 +568,24 @@
           </div>
         </div>
 
+        <div class="grid-3" style="margin-bottom: 16px;">
+          <div class="card" style="padding: 14px 16px;">
+            <div class="stat-label">Request Coklat</div>
+            <div class="stat-val" id="reqPageCoklat" style="font-size: 20px;">0 orang</div>
+            <div class="stat-sub" id="reqPageStokCoklat">Stok: 0 pcs</div>
+          </div>
+          <div class="card" style="padding: 14px 16px;">
+            <div class="stat-label">Request Putih</div>
+            <div class="stat-val" id="reqPagePutih" style="font-size: 20px;">0 orang</div>
+            <div class="stat-sub" id="reqPageStokPutih">Stok: 0 pcs</div>
+          </div>
+          <div class="card" style="padding: 14px 16px;">
+            <div class="stat-label">Request Stroberi</div>
+            <div class="stat-val" id="reqPageStroberi" style="font-size: 20px;">0 orang</div>
+            <div class="stat-sub" id="reqPageStokStroberi">Stok: 0 pcs</div>
+          </div>
+        </div>
+
         <div class="card" style="margin-bottom: 20px;">
           <form id="formTambah" class="toolbar" style="margin-bottom: 0;">
             <input type="text" id="inputNama" placeholder="Nama anggota baru..." required style="flex: 1; min-width: 180px;" />
@@ -974,6 +992,13 @@
         `Request: ${reqPerRasa.putih} orang · Terbagi: ${terbagiPerRasa.putih} pcs · Sisa: ${pcs.putih - terbagiPerRasa.putih} pcs`;
       document.getElementById("reqStroberi").textContent =
         `Request: ${reqPerRasa.stroberi} orang · Terbagi: ${terbagiPerRasa.stroberi} pcs · Sisa: ${pcs.stroberi - terbagiPerRasa.stroberi} pcs`;
+
+      document.getElementById("reqPageCoklat").textContent = `${reqPerRasa.coklat} orang`;
+      document.getElementById("reqPageStokCoklat").textContent = `Stok: ${pcs.coklat} pcs · Sisa: ${pcs.coklat - terbagiPerRasa.coklat} pcs`;
+      document.getElementById("reqPagePutih").textContent = `${reqPerRasa.putih} orang`;
+      document.getElementById("reqPageStokPutih").textContent = `Stok: ${pcs.putih} pcs · Sisa: ${pcs.putih - terbagiPerRasa.putih} pcs`;
+      document.getElementById("reqPageStroberi").textContent = `${reqPerRasa.stroberi} orang`;
+      document.getElementById("reqPageStokStroberi").textContent = `Stok: ${pcs.stroberi} pcs · Sisa: ${pcs.stroberi - terbagiPerRasa.stroberi} pcs`;
 
       document.getElementById("statStok").textContent = `${totalStok} pcs`;
       document.getElementById("statBoxes").textContent = `${totalBoxes} kotak`;
