@@ -3,294 +3,398 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Distribusi Susu QC — Alat Packing Bulanan</title>
+  <title>Distribusi Susu QC</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #fafafa;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --success: #16a34a;
-      --success-soft: #f0fdf4;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --coklat: #78350f;
-      --coklat-soft: #fef3c7;
-      --putih: #334155;
-      --putih-soft: #f1f5f9;
-      --stroberi: #be185d;
-      --stroberi-soft: #fce7f3;
+      --surface-2: #f4f4f5;
+      --border: #e4e4e7;
+      --text: #18181b;
+      --muted: #71717a;
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --pink: #be185d;
+      --pink-soft: #fce7f3;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
       --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+    }
+
+    /* Sidebar */
+    aside {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       position: sticky;
       top: 0;
-      z-index: 20;
+      height: 100vh;
     }
 
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-icon {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: var(--primary); color: #fff;
-      display: grid; place-items: center; font-size: 14px; font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-    .brand h1 { font-size: 18px; font-weight: 700; }
-    .brand p { font-size: 13px; color: var(--text-muted); }
-
-    .tabs {
-      display: flex; gap: 6px; background: var(--surface-alt);
-      padding: 4px; border-radius: 10px; border: 1px solid var(--border);
-    }
-    .tab-btn {
-      border: none; background: transparent; padding: 8px 16px;
-      border-radius: 8px; font-size: 14px; font-weight: 600;
-      color: var(--text-muted); cursor: pointer; transition: all 0.15s ease;
-    }
-    .tab-btn.active {
-      background: var(--surface); color: var(--primary); box-shadow: var(--shadow);
-    }
-
-    main { max-width: 1180px; margin: 24px auto 0; padding: 0 20px; }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
+    .brand {
+      padding: 0 10px 24px;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 20px;
     }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .stat-label {
-      font-size: 12px; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 6px;
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
     }
-    .stat-value { font-size: 24px; font-weight: 700; }
-    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .nav-count {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .nav-btn.active .nav-count {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      padding: 14px 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Main Content */
+    main {
+      padding: 32px 40px;
+      max-width: 1040px;
+      width: 100%;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .page-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-    .card-header {
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 12px; margin-bottom: 16px;
-    }
-    .card-title { font-size: 16px; font-weight: 700; }
-    .card-desc { font-size: 13px; color: var(--text-muted); }
-
-    .controls-row {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
     }
 
-    .field { display: flex; flex-direction: column; gap: 6px; min-width: 140px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-val {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .flavor-card label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .flavor-card input {
+      width: 100%;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      outline: none;
+    }
+    .flavor-card input:focus {
+      border-color: var(--text);
+      background: var(--surface);
+    }
+    .flavor-pcs {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
 
     input[type="text"], input[type="number"], input[type="month"], select {
-      padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 14px; color: var(--text); background: var(--surface); outline: none;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
     }
-    input:focus, select:focus { border-color: var(--primary); }
+    input:focus, select:focus {
+      border-color: var(--text);
+    }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 6px; padding: 9px 15px; border-radius: 8px; font-size: 13px;
-      font-weight: 600; border: 1px solid transparent; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn-success { background: var(--success); color: #fff; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-success { background: var(--green); color: #fff; }
     .btn-success:hover:not(:disabled) { filter: brightness(0.95); }
-    .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover:not(:disabled) { background: #e2e8f0; }
-    .btn-danger-ghost { background: transparent; color: var(--danger); padding: 6px 10px; }
-    .btn-danger-ghost:hover { background: var(--danger-soft); }
+    .btn-ghost-danger { background: transparent; color: var(--red); padding: 6px 10px; }
+    .btn-ghost-danger:hover { background: var(--red-soft); }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th {
-      background: var(--surface-alt); text-align: left; padding: 11px 14px;
-      font-size: 12px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.03em; color: var(--text-muted); border-bottom: 1px solid var(--border);
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
     }
-    td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #f8fafc; }
+    tr:hover td { background: #fafafa; }
 
     .badge {
-      display: inline-flex; align-items: center; padding: 3px 10px;
-      border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
     }
-    .badge-coklat { background: var(--coklat-soft); color: var(--coklat); }
-    .badge-putih { background: var(--putih-soft); color: var(--putih); }
-    .badge-stroberi { background: var(--stroberi-soft); color: var(--stroberi); }
-    .badge-no { background: var(--surface-alt); color: var(--text-muted); }
+    .badge-coklat { background: var(--amber-soft); color: var(--amber); }
+    .badge-putih { background: var(--surface-2); color: var(--text); }
+    .badge-stroberi { background: var(--pink-soft); color: var(--pink); }
+    .badge-none { background: var(--surface-2); color: var(--muted); }
 
-    .qty-input { width: 72px; text-align: center; padding: 6px 8px !important; }
-
-    /* Sequential Production Stepper */
-    .stepper-shell {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
+    .alert-info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e40af; }
+    .alert-warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
 
+    /* Production Stepper */
     .stepper-stage {
       display: grid;
-      grid-template-columns: 56px 1fr 56px;
-      gap: 14px;
+      grid-template-columns: 52px 1fr 52px;
+      gap: 16px;
       align-items: center;
+      margin-bottom: 20px;
     }
-
     .nav-arrow {
-      height: 120px;
-      border-radius: 12px;
+      height: 140px;
+      border-radius: var(--radius);
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: var(--surface);
       color: var(--text);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 600;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: all 0.15s ease;
     }
-    .nav-arrow:hover:not(:disabled) {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .nav-arrow:hover:not(:disabled) { background: var(--surface-2); }
     .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .focus-card {
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
       background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      transition: border-color 0.15s, background 0.15s;
+      gap: 20px;
     }
     .focus-card.packed {
       border-color: #86efac;
-      background: var(--success-soft);
+      background: var(--green-soft);
     }
-
     .focus-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      flex-wrap: wrap;
     }
     .focus-order {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
+      color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-muted);
       margin-bottom: 4px;
     }
-    .focus-name { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-    .focus-dept { font-size: 14px; color: var(--text-muted); }
+    .focus-name { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .focus-dept { font-size: 14px; color: var(--muted); }
 
     .flavor-breakdown {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
     .flavor-box {
-      padding: 12px;
+      padding: 16px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: var(--bg);
       text-align: center;
     }
-    .flavor-box .fb-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .flavor-box .fb-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text);
-    }
     .flavor-box.has-qty {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--blue);
+      background: var(--blue-soft);
     }
-    .flavor-box.has-qty .fb-val {
-      color: var(--primary);
-    }
-    .focus-qty {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1;
-    }
-    .focus-qty span { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+    .fb-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .fb-val { font-size: 24px; font-weight: 700; }
+    .flavor-box.has-qty .fb-val { color: var(--blue); }
 
-    .focus-actions {
+    .focus-footer {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      padding-top: 8px;
     }
-
-    .kbd-hint {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .kbd-hint { font-size: 12px; color: var(--muted); }
     kbd {
-      background: var(--surface-alt);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 4px;
       padding: 2px 6px;
@@ -303,156 +407,165 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
     }
     .queue-pill {
       padding: 6px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: var(--surface);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
     .queue-pill.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
+      border-color: var(--text);
+      background: var(--accent);
+      color: #fff;
     }
     .queue-pill.done {
       border-color: #86efac;
-      background: var(--success-soft);
-      color: var(--success);
+      background: var(--green-soft);
+      color: var(--green);
     }
 
-    .alert {
-      padding: 12px 16px; border-radius: 10px; font-size: 13px;
-      margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;
-    }
-    .alert-warn { background: var(--warning-soft); color: #92400e; border: 1px solid #fde68a; }
-    .alert-info { background: var(--primary-soft); color: #1e40af; border: 1px solid #bfdbfe; }
     .hidden { display: none !important; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 820px) {
+      .app-shell { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 16px;
+      }
+      nav { flex-direction: row; overflow-x: auto; }
+      .nav-btn { white-space: nowrap; }
+      .sidebar-footer { display: none; }
+      main { padding: 20px; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .stepper-stage { grid-template-columns: 1fr; }
       .nav-arrow { height: 48px; }
     }
 
     @media print {
-      header, .no-print, .nav-arrow, .queue-strip { display: none !important; }
-      body { background: #fff; padding: 0; }
-      .card { box-shadow: none; border: none; padding: 0; }
+      aside, .no-print, .nav-arrow, .queue-strip { display: none !important; }
+      .app-shell { grid-template-columns: 1fr; }
+      main { padding: 0; max-width: 100%; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon">QC</div>
-        <div>
-          <h1>Distribusi Susu QC</h1>
-          <p>Alat Packing &amp; Pembagian Bulanan (Coklat, Putih, Stroberi)</p>
+  <div class="app-shell">
+    <aside>
+      <div>
+        <div class="brand">
+          <div class="brand-title">Distribusi Susu QC</div>
+          <div class="brand-sub" id="sidebarPeriode">Periode: -</div>
         </div>
+        <nav>
+          <button class="nav-btn active" data-page="stok">
+            <span>Stok &amp; Ringkasan</span>
+            <span class="nav-count" id="navStokCount">0</span>
+          </button>
+          <button class="nav-btn" data-page="request">
+            <span>Request Anggota</span>
+            <span class="nav-count" id="navReqCount">0</span>
+          </button>
+          <button class="nav-btn" data-page="data">
+            <span>Data Pembagian</span>
+            <span class="nav-count" id="navDataCount">0</span>
+          </button>
+          <button class="nav-btn" data-page="produksi">
+            <span>Produksi (Packing)</span>
+            <span class="nav-count" id="navPackCount">0%</span>
+          </button>
+        </nav>
       </div>
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="data">1. Data &amp; Request</button>
-        <button class="tab-btn" data-tab="produksi">2. Tampilan Produksi</button>
+      <div class="sidebar-footer">
+        1 Kotak = 20 pcs<br />
+        Data tersimpan otomatis
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main>
-    <div class="summary-grid">
-      <div class="stat-card">
-        <div class="stat-label">Total Stok Susu</div>
-        <div class="stat-value" id="statStok">0 pcs</div>
-        <div class="stat-sub" id="statStokDetail">Coklat: 0 | Putih: 0 | Stroberi: 0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Anggota Request</div>
-        <div class="stat-value" id="statRequest">0</div>
-        <div class="stat-sub" id="statTotalAnggota">dari 0 anggota QC</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Terbagi</div>
-        <div class="stat-value" id="statTerbagi">0 pcs</div>
-        <div class="stat-sub" id="statSisa">Sisa stok: 0 pcs</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Progress Packing</div>
-        <div class="stat-value" id="statPacked">0%</div>
-        <div class="stat-sub" id="statPackedCount">0 / 0 selesai dipacking</div>
-      </div>
-    </div>
+    <main>
+      <div id="algoNotice" class="alert alert-info hidden"></div>
+      <div id="stockAlert" class="alert alert-warn hidden"></div>
 
-    <div id="algoNotice" class="alert alert-info hidden"></div>
-    <div id="stockAlert" class="alert alert-warn hidden"></div>
-
-    <!-- TAB 1: DATA & REQUEST -->
-    <section id="tab-data">
-      <div class="card">
-        <div class="card-header">
+      <!-- PAGE 1: STOK & RINGKASAN -->
+      <section id="page-stok">
+        <div class="page-header">
           <div>
-            <div class="card-title">Input Stok Susu per Kotak (1 Kotak = 20 pcs)</div>
-            <div class="card-desc">Masukkan jumlah kotak tiap rasa bulan ini, lalu jalankan <strong>Bagi Cerdas Otomatis</strong>.</div>
+            <h1 class="page-title">Stok &amp; Ringkasan</h1>
+            <p class="page-desc">Atur periode bulan dan jumlah kotak susu yang tersedia dari kantor.</p>
           </div>
-        </div>
-        <div class="controls-row">
-          <div class="field">
-            <label for="periodeBulan">Periode Bulan</label>
+          <div class="toolbar" style="margin-bottom:0;">
             <input type="month" id="periodeBulan" />
+            <button class="btn btn-secondary" id="btnResetRequest">Reset Bulan Ini</button>
           </div>
-          <div class="field">
-            <label for="stokCoklat">Coklat (kotak)</label>
+        </div>
+
+        <div class="grid-3">
+          <div class="card flavor-card">
+            <label for="stokCoklat">Susu Coklat (Kotak)</label>
             <input type="number" id="stokCoklat" min="0" value="1" />
+            <div class="flavor-pcs" id="pcsCoklat">= 20 pcs</div>
           </div>
-          <div class="field">
-            <label for="stokPutih">Putih (kotak)</label>
+          <div class="card flavor-card">
+            <label for="stokPutih">Susu Putih (Kotak)</label>
             <input type="number" id="stokPutih" min="0" value="1" />
+            <div class="flavor-pcs" id="pcsPutih">= 20 pcs</div>
           </div>
-          <div class="field">
-            <label for="stokStroberi">Stroberi (kotak)</label>
+          <div class="card flavor-card">
+            <label for="stokStroberi">Susu Stroberi (Kotak)</label>
             <input type="number" id="stokStroberi" min="0" value="1" />
-          </div>
-          <button class="btn btn-primary" id="btnBagiCerdas">Bagi Cerdas Otomatis</button>
-          <button class="btn btn-secondary" id="btnResetRequest">Reset Bulan Ini</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Tambah Anggota QC</div>
-            <div class="card-desc">Tambahkan anggota baru ke daftar penerima susu.</div>
+            <div class="flavor-pcs" id="pcsStroberi">= 20 pcs</div>
           </div>
         </div>
-        <form id="formTambah" class="controls-row">
-          <div class="field" style="flex: 1; min-width: 200px;">
-            <label for="inputNama">Nama Anggota</label>
-            <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso" required />
-          </div>
-          <div class="field" style="flex: 1; min-width: 180px;">
-            <label for="inputDept">Departemen / Bagian</label>
-            <input type="text" id="inputDept" placeholder="Contoh: QC Incoming" value="QC" required />
-          </div>
-          <button type="submit" class="btn btn-primary">Tambah Anggota</button>
-        </form>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
+        <div class="grid-4">
+          <div class="card">
+            <div class="stat-label">Total Stok</div>
+            <div class="stat-val" id="statStok">0 pcs</div>
+            <div class="stat-sub" id="statBoxes">0 kotak</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Anggota Request</div>
+            <div class="stat-val" id="statRequest">0</div>
+            <div class="stat-sub" id="statTotalAnggota">dari 0 anggota</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Total Terbagi</div>
+            <div class="stat-val" id="statTerbagi">0 pcs</div>
+            <div class="stat-sub" id="statSisa">Sisa: 0 pcs</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Progress Packing</div>
+            <div class="stat-val" id="statPacked">0%</div>
+            <div class="stat-sub" id="statPackedCount">0 / 0 selesai</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: REQUEST ANGGOTA -->
+      <section id="page-request" class="hidden">
+        <div class="page-header">
           <div>
-            <div class="card-title">1. Tabel Request Anggota</div>
-            <div class="card-desc">Pilih rasa yang direquest tiap anggota. Tabel Data Pembagian di bawah akan otomatis terisi.</div>
+            <h1 class="page-title">Request Anggota</h1>
+            <p class="page-desc">Pilih rasa yang direquest tiap anggota. Data pembagian akan terisi otomatis.</p>
           </div>
-          <div class="controls-row">
-            <input type="text" id="searchInput" placeholder="Cari nama / departemen..." />
-          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <form id="formTambah" class="toolbar" style="margin-bottom: 0;">
+            <input type="text" id="inputNama" placeholder="Nama anggota baru..." required style="flex: 1; min-width: 180px;" />
+            <input type="text" id="inputDept" placeholder="Departemen (misal: QC)" value="QC" required style="width: 180px;" />
+            <button type="submit" class="btn btn-primary">Tambah Anggota</button>
+          </form>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="searchRequest" placeholder="Cari nama atau departemen..." style="min-width: 260px;" />
         </div>
 
         <div class="table-wrap">
@@ -469,13 +582,18 @@
             <tbody id="requestTableBody"></tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="card-header">
+      <!-- PAGE 3: DATA PEMBAGIAN -->
+      <section id="page-data" class="hidden">
+        <div class="page-header">
           <div>
-            <div class="card-title">2. Tabel Data Pembagian (Otomatis)</div>
-            <div class="card-desc">Hasil pembagian susu per anggota berdasarkan stok dan request di atas.</div>
+            <h1 class="page-title">Data Pembagian</h1>
+            <p class="page-desc">Hasil pembagian otomatis per anggota berdasarkan stok dan request.</p>
+          </div>
+          <div class="toolbar" style="margin-bottom:0;">
+            <input type="text" id="searchData" placeholder="Cari nama atau departemen..." />
+            <button class="btn btn-secondary" onclick="window.print()">Cetak</button>
           </div>
         </div>
 
@@ -496,27 +614,25 @@
             <tbody id="dataTableBody"></tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- TAB 2: TAMPILAN PRODUKSI (BERURUTAN / STEPPER) -->
-    <section id="tab-produksi" class="hidden">
-      <div class="card">
-        <div class="card-header">
+      <!-- PAGE 4: PRODUKSI (PACKING) -->
+      <section id="page-produksi" class="hidden">
+        <div class="page-header">
           <div>
-            <div class="card-title">Tampilan Produksi Berurutan</div>
-            <div class="card-desc">Fokus satu per satu saat packing. Gunakan tombol kiri/kanan atau keyboard.</div>
+            <h1 class="page-title">Produksi &amp; Packing</h1>
+            <p class="page-desc">Tampilan berurutan satu per satu untuk mempermudah proses packing.</p>
           </div>
-          <div class="controls-row no-print">
+          <div class="toolbar no-print" style="margin-bottom:0;">
             <input type="text" id="searchProduksi" placeholder="Cari nama (Cmd+F / /)..." />
             <button class="btn btn-secondary" onclick="window.print()">Cetak</button>
           </div>
         </div>
 
-        <div id="productionContainer" class="stepper-shell"></div>
-      </div>
-    </section>
-  </main>
+        <div id="productionContainer"></div>
+      </section>
+    </main>
+  </div>
 
   <script>
     const STORAGE_KEY = "distribusi_susu_qc_v4";
@@ -541,11 +657,6 @@
       ]
     };
 
-    function getMemberTotal(m) {
-      const q = m.qtyByFlavor || {};
-      return (Number(q.coklat) || 0) + (Number(q.putih) || 0) + (Number(q.stroberi) || 0);
-    }
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -566,7 +677,7 @@
     }
 
     let state = loadState();
-    let activeTab = "data";
+    let activePage = "stok";
     let currentIndex = 0;
 
     function saveState() {
@@ -581,26 +692,31 @@
       };
     }
 
+    function getMemberTotal(m) {
+      const q = m.qtyByFlavor || {};
+      return (Number(q.coklat) || 0) + (Number(q.putih) || 0) + (Number(q.stroberi) || 0);
+    }
+
+    // Navigation
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePage = btn.dataset.page;
+        ["stok", "request", "data", "produksi"].forEach((p) => {
+          document.getElementById(`page-${p}`).classList.toggle("hidden", p !== activePage);
+        });
+        render();
+      });
+    });
+
     const periodeEl = document.getElementById("periodeBulan");
     const stokCoklatEl = document.getElementById("stokCoklat");
     const stokPutihEl = document.getElementById("stokPutih");
     const stokStroberiEl = document.getElementById("stokStroberi");
-    const searchEl = document.getElementById("searchInput");
+    const searchRequestEl = document.getElementById("searchRequest");
+    const searchDataEl = document.getElementById("searchData");
     const searchProduksiEl = document.getElementById("searchProduksi");
-    const requestTableBody = document.getElementById("requestTableBody");
-    const dataTableBody = document.getElementById("dataTableBody");
-    const productionContainer = document.getElementById("productionContainer");
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTab = btn.dataset.tab;
-        document.getElementById("tab-data").classList.toggle("hidden", activeTab !== "data");
-        document.getElementById("tab-produksi").classList.toggle("hidden", activeTab !== "produksi");
-        render();
-      });
-    });
 
     periodeEl.value = state.periode;
     stokCoklatEl.value = state.stockBoxes.coklat;
@@ -622,9 +738,9 @@
       });
     });
 
-    searchEl.addEventListener("input", renderTable);
+    searchRequestEl.addEventListener("input", renderRequestTable);
+    searchDataEl.addEventListener("input", renderDataTable);
 
-    // Cari cepat di tampilan produksi: lompat ke anggota yang cocok
     searchProduksiEl.addEventListener("input", () => {
       const q = searchProduksiEl.value.trim().toLowerCase();
       if (!q) return;
@@ -636,9 +752,8 @@
       }
     });
 
-    // Keyboard shortcuts di tampilan produksi
     document.addEventListener("keydown", (e) => {
-      if (activeTab !== "produksi") return;
+      if (activePage !== "produksi") return;
       const tag = document.activeElement?.tagName;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") {
         e.preventDefault();
@@ -681,6 +796,19 @@
       });
 
       document.getElementById("inputNama").value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnResetRequest").addEventListener("click", () => {
+      if (!confirm("Reset semua request rasa, jumlah susu, dan checklist packing?")) return;
+      state.members.forEach((m) => {
+        m.requestFlavor = "none";
+        m.qtyByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
+        m.packed = false;
+      });
+      document.getElementById("algoNotice").className = "alert hidden";
+      currentIndex = 0;
       saveState();
       render();
     });
@@ -738,30 +866,6 @@
       }
     }
 
-    document.getElementById("btnBagiCerdas").addEventListener("click", () => {
-      if (state.members.filter((m) => m.requestFlavor !== "none").length === 0) {
-        alert("Belum ada anggota yang memilih request rasa.");
-        return;
-      }
-      autoAllocate();
-      currentIndex = 0;
-      saveState();
-      render();
-    });
-
-    document.getElementById("btnResetRequest").addEventListener("click", () => {
-      if (!confirm("Reset semua request rasa, jumlah susu, dan checklist packing?")) return;
-      state.members.forEach((m) => {
-        m.requestFlavor = "none";
-        m.qtyByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
-        m.packed = false;
-      });
-      document.getElementById("algoNotice").className = "alert hidden";
-      currentIndex = 0;
-      saveState();
-      render();
-    });
-
     function changeRequestFlavor(id, flavor) {
       const m = state.members.find((x) => x.id === id);
       if (!m) return;
@@ -772,21 +876,10 @@
       render();
     }
 
-    function updateFlavorQty(id, flavor, val) {
-      const m = state.members.find((x) => x.id === id);
-      if (!m) return;
-      if (!m.qtyByFlavor) m.qtyByFlavor = { coklat: 0, putih: 0, stroberi: 0 };
-      m.qtyByFlavor[flavor] = Math.max(0, parseInt(val || "0", 10));
-      if (getMemberTotal(m) === 0) m.packed = false;
-      saveState();
-      renderSummary();
-      renderTable();
-      renderProduction();
-    }
-
     function deleteMember(id) {
       if (!confirm("Hapus anggota ini dari daftar?")) return;
       state.members = state.members.filter((x) => x.id !== id);
+      autoAllocate();
       saveState();
       render();
     }
@@ -832,7 +925,7 @@
       if (flavor === "coklat") return `<span class="badge badge-coklat">Coklat</span>`;
       if (flavor === "putih") return `<span class="badge badge-putih">Putih</span>`;
       if (flavor === "stroberi") return `<span class="badge badge-stroberi">Stroberi</span>`;
-      return `<span class="badge badge-no">Tidak Request</span>`;
+      return `<span class="badge badge-none">Tidak Request</span>`;
     }
 
     function renderSummary() {
@@ -844,51 +937,49 @@
       const totalTerbagi = state.members.reduce((sum, m) => sum + getMemberTotal(m), 0);
       const sisa = totalStok - totalTerbagi;
 
-      const terbagiPerRasa = { coklat: 0, putih: 0, stroberi: 0 };
-      state.members.forEach((m) => {
-        const q = m.qtyByFlavor || {};
-        terbagiPerRasa.coklat += Number(q.coklat) || 0;
-        terbagiPerRasa.putih += Number(q.putih) || 0;
-        terbagiPerRasa.stroberi += Number(q.stroberi) || 0;
-      });
-
       const penerima = getProductionQueue();
       const packedCount = penerima.filter((m) => m.packed).length;
       const packedPct = penerima.length ? Math.round((packedCount / penerima.length) * 100) : 0;
 
-      document.getElementById("statStok").textContent = `${totalStok} pcs (${totalBoxes} kotak)`;
-      document.getElementById("statStokDetail").textContent =
-        `Coklat: ${pcs.coklat} | Putih: ${pcs.putih} | Stroberi: ${pcs.stroberi} pcs`;
+      document.getElementById("sidebarPeriode").textContent = `Periode: ${state.periode || "-"}`;
+      document.getElementById("pcsCoklat").textContent = `= ${pcs.coklat} pcs`;
+      document.getElementById("pcsPutih").textContent = `= ${pcs.putih} pcs`;
+      document.getElementById("pcsStroberi").textContent = `= ${pcs.stroberi} pcs`;
+
+      document.getElementById("statStok").textContent = `${totalStok} pcs`;
+      document.getElementById("statBoxes").textContent = `${totalBoxes} kotak`;
       document.getElementById("statRequest").textContent = totalReq;
-      document.getElementById("statTotalAnggota").textContent = `dari ${totalAnggota} anggota QC`;
+      document.getElementById("statTotalAnggota").textContent = `dari ${totalAnggota} anggota`;
       document.getElementById("statTerbagi").textContent = `${totalTerbagi} pcs`;
-      document.getElementById("statSisa").textContent =
-        `Sisa — Coklat: ${pcs.coklat - terbagiPerRasa.coklat} | Putih: ${pcs.putih - terbagiPerRasa.putih} | Stroberi: ${pcs.stroberi - terbagiPerRasa.stroberi}`;
+      document.getElementById("statSisa").textContent = `Sisa: ${sisa} pcs`;
       document.getElementById("statPacked").textContent = `${packedPct}%`;
-      document.getElementById("statPackedCount").textContent = `${packedCount} / ${penerima.length} selesai dipacking`;
+      document.getElementById("statPackedCount").textContent = `${packedCount} / ${penerima.length} selesai`;
+
+      document.getElementById("navStokCount").textContent = `${totalBoxes} ktk`;
+      document.getElementById("navReqCount").textContent = totalReq;
+      document.getElementById("navDataCount").textContent = penerima.length;
+      document.getElementById("navPackCount").textContent = `${packedPct}%`;
 
       const alertEl = document.getElementById("stockAlert");
       if (sisa < 0) {
         alertEl.className = "alert alert-warn";
-        alertEl.textContent = `Perhatian: Total pembagian (${totalTerbagi} pcs) melebihi total stok (${totalStok} pcs) sebanyak ${Math.abs(sisa)} pcs.`;
+        alertEl.textContent = `Perhatian: Total pembagian (${totalTerbagi} pcs) melebihi total stok (${totalStok} pcs).`;
       } else {
         alertEl.className = "alert hidden";
       }
     }
 
-    function renderTable() {
-      const q = searchEl.value.trim().toLowerCase();
+    function renderRequestTable() {
+      const q = searchRequestEl.value.trim().toLowerCase();
       const filtered = state.members.filter(
         (m) => m.nama.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q)
       );
-
+      const tbody = document.getElementById("requestTableBody");
       if (filtered.length === 0) {
-        requestTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 24px;">Tidak ada data anggota.</td></tr>`;
-        dataTableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 24px;">Tidak ada data anggota.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--muted); padding: 28px;">Tidak ada data anggota.</td></tr>`;
         return;
       }
-
-      requestTableBody.innerHTML = filtered
+      tbody.innerHTML = filtered
         .map((m, idx) => `
           <tr>
             <td>${idx + 1}</td>
@@ -903,36 +994,47 @@
               </select>
             </td>
             <td style="text-align: right;">
-              <button class="btn btn-danger-ghost" onclick="deleteMember('${m.id}')">Hapus</button>
+              <button class="btn btn-ghost-danger" onclick="deleteMember('${m.id}')">Hapus</button>
             </td>
           </tr>
         `)
         .join("");
+    }
 
-      dataTableBody.innerHTML = filtered
+    function renderDataTable() {
+      const q = searchDataEl.value.trim().toLowerCase();
+      const filtered = state.members.filter(
+        (m) => m.nama.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById("dataTableBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--muted); padding: 28px;">Tidak ada data anggota.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered
         .map((m, idx) => {
           const q = m.qtyByFlavor || { coklat: 0, putih: 0, stroberi: 0 };
-          const total = getMemberTotal(m);
           return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtml(m.nama)}</strong></td>
-            <td>${escapeHtml(m.dept)}</td>
-            <td>${flavorBadge(m.requestFlavor)}</td>
-            <td>${q.coklat || 0}</td>
-            <td>${q.putih || 0}</td>
-            <td>${q.stroberi || 0}</td>
-            <td><strong>${total} pcs</strong></td>
-          </tr>
-        `;
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${escapeHtml(m.nama)}</strong></td>
+              <td>${escapeHtml(m.dept)}</td>
+              <td>${flavorBadge(m.requestFlavor)}</td>
+              <td>${q.coklat || 0}</td>
+              <td>${q.putih || 0}</td>
+              <td>${q.stroberi || 0}</td>
+              <td><strong>${getMemberTotal(m)} pcs</strong></td>
+            </tr>
+          `;
         })
         .join("");
     }
 
     function renderProduction() {
+      const container = document.getElementById("productionContainer");
       const queue = getProductionQueue();
       if (queue.length === 0) {
-        productionContainer.innerHTML = `<p style="color: var(--text-muted);">Belum ada pembagian susu. Atur di tab <strong>Data &amp; Request</strong> terlebih dahulu.</p>`;
+        container.innerHTML = `<div class="card" style="color: var(--muted);">Belum ada pembagian susu. Atur stok dan request terlebih dahulu.</div>`;
         return;
       }
 
@@ -954,7 +1056,7 @@
         })
         .join("");
 
-      productionContainer.innerHTML = `
+      container.innerHTML = `
         <div class="stepper-stage">
           <button class="nav-arrow" onclick="prevMember()" ${currentIndex === 0 ? "disabled" : ""} title="Sebelumnya (Panah Kiri)">&larr;</button>
           <div class="focus-card ${m.packed ? "packed" : ""}">
@@ -981,13 +1083,10 @@
                 <div class="fb-val">${q.stroberi || 0} pcs</div>
               </div>
             </div>
-            <div style="font-size: 13px; color: var(--text-muted);">
-              Total: <strong>${total} pcs</strong> &middot; Status: <strong>${m.packed ? "Selesai Dipacking" : "Belum Dipacking"}</strong>
-            </div>
 
-            <div class="focus-actions">
+            <div class="focus-footer">
               <button class="btn ${m.packed ? "btn-secondary" : "btn-success"}" onclick="toggleCurrentPackedAndNext()">
-                ${m.packed ? "Batal Tandai Selesai" : "Tandai Selesai & Lanjut"}
+                ${m.packed ? "Batal Tandai Selesai" : `Tandai Selesai & Lanjut (${total} pcs)`}
               </button>
               <div class="kbd-hint">
                 <kbd>&larr;</kbd> <kbd>&rarr;</kbd> geser &middot; <kbd>Space</kbd> selesai &middot; <kbd>Cmd+F</kbd> cari nama
@@ -1011,7 +1110,8 @@
 
     function render() {
       renderSummary();
-      renderTable();
+      renderRequestTable();
+      renderDataTable();
       renderProduction();
     }
 
